@@ -1,0 +1,162 @@
+/* Artelligence AI Literacy App - Brand Kit v2.0 Monochrome */
+.stage {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+.phone {
+  background: var(--art-surface-dark);
+  border: 1px solid var(--art-border-dark);
+  border-radius: 8px;
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.view { display: none; flex: 1; flex-direction: column; padding: 24px; }
+.view.is-active { display: flex; }
+
+.eyebrow {
+  font-family: 'DejaVu Sans Mono', monospace;
+  font-size: 11px;
+  color: var(--art-blueprint);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.ob-title { font-size: 28px; margin-bottom: 12px; }
+.ob-title .thin { font-weight: 400; color: #A1A1AA; }
+.ob-sub { color: #A1A1AA; font-size: 15px; margin-bottom: 24px; max-width: 600px; }
+
+.field-label {
+  display: block;
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.mt-24 { margin-top: 24px; }
+
+.text-input, input[type="text"], textarea, select {
+  width: 100%;
+  background: var(--art-black);
+  border: 1px solid var(--art-border-dark);
+  color: var(--art-white);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
+  font-size: 14px;
+}
+.text-input:focus { outline: none; border-color: var(--art-white); }
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.choice-chip {
+  background: var(--art-black);
+  border: 1px solid var(--art-border-dark);
+  color: #A1A1AA;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.choice-chip.is-selected, .choice-chip[aria-pressed="true"] {
+  border-color: var(--art-white);
+  color: var(--art-white);
+  background: #1C1C1F;
+}
+
+.micro-note { font-size: 12px; color: #71717A; margin-top: 12px; }
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--art-border-dark);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.screen-title { font-size: 20px; }
+
+.avatar-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--art-black);
+  border: 1px solid var(--art-border-dark);
+  color: var(--art-white);
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scroll-area { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+
+.xp-card { background: var(--art-black); border: 1px solid var(--art-border-dark); border-radius: 8px; padding: 18px; }
+.xp-row { display: flex; justify-content: space-between; align-items: center; }
+.card-kicker { font-size: 12px; color: #A1A1AA; }
+.xp-level { font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 16px; }
+.xp-bar { height: 6px; background: #27272A; border-radius: 3px; margin: 12px 0 8px; overflow: hidden; }
+.xp-bar span { display: block; height: 100%; background: var(--art-white); width: 0%; transition: width 0.3s; }
+.xp-meta { display: flex; justify-content: space-between; font-size: 12px; color: #A1A1AA; font-family: 'DejaVu Sans Mono', monospace; }
+
+.ring { position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.ring svg { position: absolute; inset: 0; width: 44px; height: 44px; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 3; }
+.ring-bg { stroke: #27272A; }
+.ring-fg { stroke: var(--art-white); stroke-dasharray: 119.4; stroke-dashoffset: 119.4; }
+.ring span { font-size: 12px; font-family: 'DejaVu Sans Mono', monospace; }
+
+/* Bottom Tabbar */
+.tabbar {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid var(--art-border-dark);
+  background: var(--art-black);
+  padding: 10px 8px;
+}
+.tabbar button {
+  background: transparent;
+  border: none;
+  color: #A1A1AA;
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.tabbar button.is-active { color: var(--art-white); background: var(--art-surface-dark); }
+
+/* Chat & Transparency */
+.chat-log { display: flex; flex-direction: column; gap: 12px; flex: 1; overflow-y: auto; padding-bottom: 12px; }
+.msg { padding: 14px; border-radius: 8px; border: 1px solid var(--art-border-dark); max-width: 88%; font-size: 14px; }
+.msg.user { align-self: flex-start; background: var(--art-black); }
+.msg.bot { align-self: flex-end; background: #18181B; }
+.chat-form { display: flex; gap: 8px; margin-top: 12px; }
+.chat-form button { white-space: nowrap; }
+
+.world-card, .tool-card, .quiz-opt {
+  background: var(--art-black);
+  border: 1px solid var(--art-border-dark);
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+}
+.world-card:hover, .tool-card:hover, .quiz-opt:hover { border-color: var(--art-white); }
+
+@media (max-width: 600px) {
+  .view { padding: 16px; }
+}
