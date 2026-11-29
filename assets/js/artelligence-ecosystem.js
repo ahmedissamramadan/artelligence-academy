@@ -1,11 +1,14 @@
 (function () {
   const ECOSYSTEM_LINKS = [
-    { label: "Artelligence Hub", url: "https://ahmedissamramadan.github.io/" },
+    { label: "Portal", url: "https://ahmedissamramadan.github.io/artelligence-portal/" },
+    { label: "Brief", url: "https://ahmedissamramadan.github.io/artelligence-brief/" },
+    { label: "Academy", url: "https://ahmedissamramadan.github.io/artelligence-academy/" },
     { label: "Artelligence OS", url: "https://ahmedissamramadan.github.io/Artelligence-OS/" },
     { label: "ABTI", url: "https://ahmedissamramadan.github.io/ai-business-transformation/" },
     { label: "Campaign", url: "https://ahmedissamramadan.github.io/ai-business-transformation/campaign/" },
     { label: "Solutions", url: "https://ahmedissamramadan.github.io/artelligence/#solutions" },
     { label: "AI Pyramid", url: "https://ahmedissamramadan.github.io/ai-pyramid/" },
+    { label: "WASL Network", url: "https://wasl-network.com/" },
   ];
 
   function mountEcosystemBar() {
