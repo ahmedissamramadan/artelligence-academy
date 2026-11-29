@@ -262,3 +262,20 @@ html.light-mode .icon { filter: none; }
   .hero { padding: 56px 0 44px; }
   .section { padding: 48px 0; }
 }
+
+/* Dual Polarity: Gallery Light Mode */
+html.light-mode body { background-color: var(--art-paper); color: var(--art-black); }
+html.light-mode .site-header { background-color: var(--art-white); border-bottom-color: var(--art-border-light); }
+html.light-mode .brand-wordmark { color: var(--art-black); }
+html.light-mode .brand-lockup img { filter: invert(1); }
+html.light-mode .nav-links { color: #52525B; }
+html.light-mode .nav-links a:hover, html.light-mode .nav-links a.active { color: var(--art-black); }
+html.light-mode .card { background-color: var(--art-white); border-color: var(--art-border-light); }
+html.light-mode .card p, html.light-mode .card li, html.light-mode .hero-sub, html.light-mode .section-head p { color: #52525B; }
+html.light-mode .pill { background-color: var(--art-white); border-color: var(--art-border-light); color: #52525B; }
+html.light-mode .btn-primary { background-color: var(--art-black); color: var(--art-white); border-color: var(--art-black); }
+html.light-mode .btn-outline { color: var(--art-black); border-color: var(--art-border-light); }
+html.light-mode .btn-outline:hover { border-color: var(--art-black); }
+html.light-mode .form-control { background-color: var(--art-paper); border-color: var(--art-border-light); color: var(--art-black); }
+html.light-mode .form-group label, html.light-mode .choice-item { color: var(--art-black); }
+html.light-mode .site-footer { border-top: 1px solid var(--art-border-light); color: #52525B; }

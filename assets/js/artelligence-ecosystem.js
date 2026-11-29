@@ -1,4 +1,9 @@
 (function () {
+  const THEME_KEY = "artelligence_theme";
+  if (localStorage.getItem(THEME_KEY) === "light") {
+    document.documentElement.classList.add("light-mode");
+  }
+
   const ECOSYSTEM_LINKS = [
     { label: "Portal", url: "https://ahmedissamramadan.github.io/artelligence-portal/" },
     { label: "Brief", url: "https://ahmedissamramadan.github.io/artelligence-brief/" },
@@ -10,6 +15,12 @@
     { label: "AI Pyramid", url: "https://ahmedissamramadan.github.io/ai-pyramid/" },
     { label: "WASL Network", url: "https://wasl-network.com/" },
   ];
+
+  function toggleTheme(btn) {
+    const isLight = document.documentElement.classList.toggle("light-mode");
+    try { localStorage.setItem(THEME_KEY, isLight ? "light" : "dark"); } catch (_) {}
+    if (btn) btn.textContent = isLight ? "Obsidian Dark" : "Gallery Light";
+  }
 
   function mountEcosystemBar() {
     if (document.getElementById("artelligence-ecosystem-bar")) return;
@@ -53,14 +64,26 @@
       nav.appendChild(a);
     });
 
+    const right = document.createElement("div");
+    right.style.cssText = "display:flex;align-items:center;gap:12px;";
+
+    const themeBtn = document.createElement("button");
+    themeBtn.type = "button";
+    themeBtn.textContent = document.documentElement.classList.contains("light-mode") ? "Obsidian Dark" : "Gallery Light";
+    themeBtn.style.cssText = "background:#141417;color:#FFFFFF;border:1px solid #27272A;border-radius:4px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:'DejaVu Sans Mono',monospace;";
+    themeBtn.onclick = () => toggleTheme(themeBtn);
+
     const contact = document.createElement("a");
     contact.href = "mailto:ahmedissam.work@gmail.com";
     contact.textContent = "ahmedissam.work@gmail.com";
     contact.style.cssText = "color:#3B82F6;text-decoration:none;font-family:'DejaVu Sans Mono',monospace;font-size:11px;";
 
+    right.appendChild(themeBtn);
+    right.appendChild(contact);
+
     bar.appendChild(brand);
     bar.appendChild(nav);
-    bar.appendChild(contact);
+    bar.appendChild(right);
     document.body.appendChild(bar);
   }
 
