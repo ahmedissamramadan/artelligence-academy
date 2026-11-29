@@ -1,0 +1,17 @@
+/* Artelligence Unified Design System Tokens v2.0 */
+:root {
+  --art-black: #0A0A0A;
+  --art-white: #FFFFFF;
+  --art-paper: #F5F4F0;
+  --art-surface-dark: #141417;
+  --art-border-dark: #27272A;
+  --art-border-light: #E4E4E7;
+  --art-blueprint: #3B82F6;
+  --art-stroke-px: 2.4px;
+  --art-grid-px: 48px;
+  --art-angle-deg: 56.9deg;
+  --art-circle-mm: 22mm;
+}
+html.light-mode body { background-color: var(--art-paper) !important; color: var(--art-black) !important; }
+html.light-mode .surface-card { background-color: var(--art-white) !important; border-color: var(--art-border-light) !important; color: var(--art-black) !important; }
+html.light-mode .text-muted-dyn { color: #52525B !important; }

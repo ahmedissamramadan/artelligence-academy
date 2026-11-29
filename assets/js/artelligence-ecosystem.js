@@ -1,0 +1,69 @@
+(function () {
+  const ECOSYSTEM_LINKS = [
+    { label: "Artelligence Hub", url: "https://ahmedissamramadan.github.io/" },
+    { label: "Artelligence OS", url: "https://ahmedissamramadan.github.io/Artelligence-OS/" },
+    { label: "ABTI", url: "https://ahmedissamramadan.github.io/ai-business-transformation/" },
+    { label: "Campaign", url: "https://ahmedissamramadan.github.io/ai-business-transformation/campaign/" },
+    { label: "Solutions", url: "https://ahmedissamramadan.github.io/artelligence/#solutions" },
+    { label: "AI Pyramid", url: "https://ahmedissamramadan.github.io/ai-pyramid/" },
+  ];
+
+  function mountEcosystemBar() {
+    if (document.getElementById("artelligence-ecosystem-bar")) return;
+
+    const bar = document.createElement("div");
+    bar.id = "artelligence-ecosystem-bar";
+    bar.style.cssText = [
+      "background:#0A0A0A",
+      "border-top:1px solid #27272A",
+      "color:#A1A1AA",
+      "font-family:'Inter','Noto Kufi Arabic',sans-serif",
+      "font-size:12px",
+      "padding:14px 24px",
+      "display:flex",
+      "flex-wrap:wrap",
+      "align-items:center",
+      "justify-content:space-between",
+      "gap:12px",
+      "direction:ltr",
+      "z-index:9999",
+    ].join(";");
+
+    const brand = document.createElement("div");
+    brand.style.cssText = "display:flex;align-items:center;gap:8px;color:#FFFFFF;font-weight:600;";
+    brand.innerHTML =
+      '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFFFFF;"></span>' +
+      '<span>ARTELLIGENCE ECOSYSTEM</span>' +
+      '<span style="color:#71717A;font-weight:400;">| Ahmed Issam Ramadan</span>';
+
+    const nav = document.createElement("div");
+    nav.style.cssText = "display:flex;flex-wrap:wrap;gap:14px;align-items:center;";
+    ECOSYSTEM_LINKS.forEach((item) => {
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = item.label;
+      a.style.cssText = "color:#A1A1AA;text-decoration:none;transition:color .2s;";
+      a.onmouseenter = () => (a.style.color = "#FFFFFF");
+      a.onmouseleave = () => (a.style.color = "#A1A1AA");
+      nav.appendChild(a);
+    });
+
+    const contact = document.createElement("a");
+    contact.href = "mailto:ahmedissam.work@gmail.com";
+    contact.textContent = "ahmedissam.work@gmail.com";
+    contact.style.cssText = "color:#3B82F6;text-decoration:none;font-family:'DejaVu Sans Mono',monospace;font-size:11px;";
+
+    bar.appendChild(brand);
+    bar.appendChild(nav);
+    bar.appendChild(contact);
+    document.body.appendChild(bar);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountEcosystemBar);
+  } else {
+    mountEcosystemBar();
+  }
+})();
