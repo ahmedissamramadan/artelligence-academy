@@ -356,6 +356,7 @@
     };
 
     var WA_NUMBER = "201008547934";
+    function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
     var answers = new Array(DATA.questions.length).fill(null);
     var idx = 0;
     var quizCard = document.getElementById("quizCard");
@@ -368,7 +369,7 @@
     function render() {
       var q = DATA.questions[idx];
       document.getElementById("qArea").textContent = q.area;
-      document.getElementById("qCount").textContent = "سؤال " + (idx + 1) + " من " + DATA.questions.length;
+      document.getElementById("qCount").textContent = "سؤال " + ar(idx + 1) + " من " + ar(DATA.questions.length);
       document.getElementById("qText").textContent = q.q;
       var box = document.getElementById("options");
       box.innerHTML = "";
@@ -389,7 +390,7 @@
       document.getElementById("backBtn").style.visibility = idx === 0 ? "hidden" : "visible";
       var all = answeredCount() === DATA.questions.length;
       document.getElementById("showResult").disabled = !all;
-      document.getElementById("showResult").textContent = all ? "شوف نتيجتك" : "جاوب الـ" + DATA.questions.length + " أسئلة";
+      document.getElementById("showResult").textContent = all ? "شوف نتيجتك" : "جاوب الـ" + ar(DATA.questions.length) + " أسئلة";
     }
 
     document.getElementById("backBtn").addEventListener("click", function () {
@@ -414,7 +415,7 @@
         if (opt.gap) gaps.push({ area: q.area, text: opt.gap, score: opt.score });
       });
       var level = levelFor(score);
-      document.getElementById("score").textContent = score;
+      document.getElementById("score").textContent = ar(score);
       document.getElementById("levelName").textContent = level.name;
       document.getElementById("levelAdvice").textContent = level.advice;
       document.getElementById("nextStep").textContent = "الخطوة اللي بعدها: " + level.next;
@@ -433,7 +434,7 @@
           ul.appendChild(li);
         });
       }
-      var msg = "أنا عملت استمارة جاهزية الأتمتة وطلعت " + score + "/30 — " + level.name + ". عايز أعرف الخطوة اللي بعدها.";
+      var msg = "أنا عملت استمارة جاهزية الأتمتة وطلعت " + ar(score) + "/٣٠ — " + level.name + ". عايز أعرف الخطوة اللي بعدها.";
       document.getElementById("waBtn").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
       quizCard.classList.add("is-hidden");
       resultCard.classList.add("is-active");
