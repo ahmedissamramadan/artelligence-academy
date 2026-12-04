@@ -314,3 +314,14 @@ html.light-mode .answer-card, html.light-mode .faq-item, html.light-mode .relate
   background: var(--art-white); border-color: var(--art-border-light);
 }
 html.light-mode .answer-card p, html.light-mode .faq-item p, html.light-mode .related-card span { color: #52525B; }
+
+/* One clear CTA per page: secondary hero actions become quiet links */
+.hero-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: #A1A1AA; font-family: 'Noto Kufi Arabic', 'Inter', sans-serif;
+  font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+  padding: 10px 4px;
+}
+.hero-link:hover { color: var(--art-white); }
+html.light-mode .hero-link { color: #52525B; }
+html.light-mode .hero-link:hover { color: var(--art-black); }
