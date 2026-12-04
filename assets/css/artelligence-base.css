@@ -279,3 +279,38 @@ html.light-mode .btn-outline:hover { border-color: var(--art-black); }
 html.light-mode .form-control { background-color: var(--art-paper); border-color: var(--art-border-light); color: var(--art-black); }
 html.light-mode .form-group label, html.light-mode .choice-item { color: var(--art-black); }
 html.light-mode .site-footer { border-top: 1px solid var(--art-border-light); color: #52525B; }
+
+/* AEO / GEO content blocks (added 2026-12-05) */
+.answer-block { padding: 40px 0; border-bottom: 1px solid var(--art-border-dark); }
+.answer-card {
+  background: var(--art-surface-dark); border: 1px solid var(--art-border-dark);
+  border-radius: 8px; padding: 26px 30px; max-width: 880px;
+}
+.answer-card h2 { font-size: 21px; margin: 8px 0 10px; }
+.answer-card p { color: #A1A1AA; font-size: 15px; line-height: 1.9; }
+.faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 880px; }
+.faq-item {
+  background: var(--art-surface-dark); border: 1px solid var(--art-border-dark);
+  border-radius: 8px; padding: 16px 20px;
+}
+.faq-item summary {
+  font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; font-weight: 700; font-size: 15px;
+  cursor: pointer; list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before { content: "+"; color: #A1A1AA; margin-inline-start: 8px; }
+.faq-item[open] summary::before { content: "−"; }
+.faq-item p { color: #A1A1AA; font-size: 14px; margin-top: 10px; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.related-card {
+  background: var(--art-surface-dark); border: 1px solid var(--art-border-dark);
+  border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;
+  transition: border-color 0.2s;
+}
+.related-card:hover { border-color: var(--art-white); }
+.related-card strong { font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; font-size: 15px; }
+.related-card span { color: #A1A1AA; font-size: 13px; }
+html.light-mode .answer-card, html.light-mode .faq-item, html.light-mode .related-card {
+  background: var(--art-white); border-color: var(--art-border-light);
+}
+html.light-mode .answer-card p, html.light-mode .faq-item p, html.light-mode .related-card span { color: #52525B; }
