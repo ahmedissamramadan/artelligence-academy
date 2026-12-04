@@ -223,7 +223,7 @@
 
         <div class="quiz-card result" id="resultCard">
           <span class="label-mono">النتيجة</span>
-          <div class="score-big"><span id="score">٠</span> <small>من ٣٠</small></div>
+          <div class="score-big"><span id="score">0</span> <small>من 30</small></div>
           <div class="level-name" id="levelName"></div>
           <p id="levelAdvice" style="color:#A1A1AA;font-size:15px"></p>
           <h3 style="font-size:16px;margin-top:22px">اللي ناقصك بالظبط</h3>
@@ -415,7 +415,7 @@
         if (opt.gap) gaps.push({ area: q.area, text: opt.gap, score: opt.score });
       });
       var level = levelFor(score);
-      document.getElementById("score").textContent = ar(score);
+      document.getElementById("score").textContent = score;
       document.getElementById("levelName").textContent = level.name;
       document.getElementById("levelAdvice").textContent = level.advice;
       document.getElementById("nextStep").textContent = "الخطوة اللي بعدها: " + level.next;
