@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة جاهزية الأتمتة | ١٠ أسئلة في دقيقتين · Artelligence</title>
+  <meta name="description" content="استمارة جاهزية الأتمتة: ١٠ أسئلة و٤ اختيارات، في دقيقتين تعرف مستواك الحالي وإيه اللي ناقصك بالظبط والخطوة اللي بعدها. من غير تسجيل." />
+  <link rel="canonical" href="https://ahmedissamramadan.github.io/artelligence-academy/quiz/" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta name="author" content="Ahmed Issam Ramadan" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Artelligence Academy" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:title" content="استمارة جاهزية الأتمتة | ١٠ أسئلة في دقيقتين" />
+  <meta property="og:description" content="١٠ أسئلة بتحدد مستواك في الأتمتة وإيه اللي ناقصك بالظبط. من غير تسجيل ومن غير إيميل." />
+  <meta property="og:url" content="https://ahmedissamramadan.github.io/artelligence-academy/quiz/" />
+  <meta property="og:image" content="https://ahmedissamramadan.github.io/artelligence-academy/assets/og/og-quiz.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="استمارة جاهزية الأتمتة · Artelligence" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="استمارة جاهزية الأتمتة | ١٠ أسئلة في دقيقتين" />
+  <meta name="twitter:description" content="١٠ أسئلة بتحدد مستواك في الأتمتة وإيه اللي ناقصك بالظبط." />
+  <meta name="twitter:image" content="https://ahmedissamramadan.github.io/artelligence-academy/assets/og/og-quiz.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/artelligence-mark-white.svg" />
+  <link rel="stylesheet" href="../assets/css/artelligence-tokens.css" />
+  <link rel="stylesheet" href="../assets/css/artelligence-base.css" />
+  <style>
+    .quiz-shell { max-width: 720px; margin: 0 auto; }
+    .quiz-card {
+      background: var(--art-surface-dark); border: 1px solid var(--art-border-dark);
+      border-radius: 10px; padding: 28px;
+    }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .quiz-count { font-family: 'DejaVu Sans Mono', ui-monospace, monospace; font-size: 12px; color: #A1A1AA; letter-spacing: 0.06em; }
+    .progress { height: 6px; background: var(--art-black); border: 1px solid var(--art-border-dark); border-radius: 99px; overflow: hidden; margin-bottom: 26px; }
+    .progress span { display: block; height: 100%; background: var(--art-white); width: 0%; transition: width 0.25s ease; }
+    .q-area { font-family: 'DejaVu Sans Mono', ui-monospace, monospace; font-size: 12px; color: #A1A1AA; letter-spacing: 0.06em; }
+    .q-text { font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; font-size: 21px; font-weight: 700; margin: 8px 0 20px; line-height: 1.5; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option {
+      text-align: right; background: var(--art-black); border: 1px solid var(--art-border-dark);
+      color: var(--art-white); border-radius: 8px; padding: 14px 18px; font-size: 15px;
+      font-family: 'Noto Naskh Arabic', 'Inter', sans-serif; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+      width: 100%;
+    }
+    .option:hover { border-color: #52525B; }
+    .option[aria-pressed="true"] { border-color: var(--art-white); }
+    .quiz-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; }
+    .link-btn { background: none; border: 0; color: #A1A1AA; font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
+    .link-btn:hover { color: var(--art-white); }
+    .btn-primary[disabled] { opacity: 0.35; cursor: not-allowed; }
+    .result { display: none; }
+    .result.is-active { display: block; }
+    .quiz-card.is-hidden { display: none; }
+    .score-big { font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; font-size: 44px; font-weight: 700; line-height: 1.1; }
+    .score-big small { font-size: 16px; color: #A1A1AA; font-weight: 400; }
+    .level-name { font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; font-size: 20px; font-weight: 700; margin: 10px 0 6px; }
+    .gaps { list-style: none; margin: 18px 0 0; display: flex; flex-direction: column; gap: 8px; }
+    .gaps li { background: var(--art-black); border: 1px solid var(--art-border-dark); border-radius: 8px; padding: 12px 16px; font-size: 14px; color: #A1A1AA; }
+    .gaps li b { color: var(--art-white); font-weight: 700; }
+    .next-step { margin-top: 20px; padding: 16px 18px; border-right: 2px solid var(--art-white); background: var(--art-black); border-radius: 6px; font-size: 15px; }
+    .result-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .note-line { font-size: 13px; color: #A1A1AA; margin-top: 14px; }
+    @media (max-width: 560px) {
+      .quiz-card { padding: 20px; }
+      .q-text { font-size: 18px; }
+      .option { padding: 13px 14px; font-size: 14px; }
+      .score-big { font-size: 36px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ahmedissamramadan.github.io/artelligence-academy/#organization",
+        "name": "Artelligence",
+        "alternateName": "Artelligence Academy",
+        "url": "https://ahmedissamramadan.github.io/artelligence-academy/",
+        "logo": {"@type": "ImageObject", "url": "https://ahmedissamramadan.github.io/artelligence-academy/assets/brand/artelligence-mark-white.svg"},
+        "email": "ahmedissam.work@gmail.com",
+        "founder": {"@id": "https://ahmedissamramadan.github.io/#person"},
+        "sameAs": ["https://www.instagram.com/artelligence.os", "https://www.facebook.com/artelligence.os", "https://github.com/ahmedissamramadan"]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://ahmedissamramadan.github.io/#person",
+        "name": "أحمد عصام رمضان",
+        "alternateName": "Ahmed Issam Ramadan",
+        "url": "https://ahmedissamramadan.github.io/",
+        "jobTitle": "AI Business Transformation & Integration Consultant",
+        "sameAs": [
+          "https://github.com/ahmedissamramadan",
+          "https://www.linkedin.com/in/ahmdesam96",
+          "https://www.instagram.com/ahmedissam.personal",
+          "https://www.instagram.com/artelligence.os",
+          "https://www.facebook.com/artelligence.os",
+          "https://www.tiktok.com/@ahmdesam96",
+          "https://t.me/ahmedissam_personal"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ahmedissamramadan.github.io/artelligence-academy/#website",
+        "url": "https://ahmedissamramadan.github.io/artelligence-academy/",
+        "name": "Artelligence Academy",
+        "inLanguage": "ar",
+        "publisher": {"@id": "https://ahmedissamramadan.github.io/artelligence-academy/#organization"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://ahmedissamramadan.github.io/artelligence-academy/quiz/#breadcrumb",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "الأكاديمية", "item": "https://ahmedissamramadan.github.io/artelligence-academy/"},
+          {"@type": "ListItem", "position": 2, "name": "استمارة جاهزية الأتمتة", "item": "https://ahmedissamramadan.github.io/artelligence-academy/quiz/"}
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://ahmedissamramadan.github.io/artelligence-academy/quiz/#webpage",
+        "url": "https://ahmedissamramadan.github.io/artelligence-academy/quiz/",
+        "name": "استمارة جاهزية الأتمتة | ١٠ أسئلة في دقيقتين",
+        "description": "١٠ أسئلة بتحدد مستواك في الأتمتة وإيه اللي ناقصك بالظبط والخطوة اللي بعدها.",
+        "inLanguage": "ar",
+        "isPartOf": {"@id": "https://ahmedissamramadan.github.io/artelligence-academy/#website"},
+        "breadcrumb": {"@id": "https://ahmedissamramadan.github.io/artelligence-academy/quiz/#breadcrumb"},
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "author": {"@id": "https://ahmedissamramadan.github.io/#person"},
+        "publisher": {"@id": "https://ahmedissamramadan.github.io/artelligence-academy/#organization"}
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://ahmedissamramadan.github.io/artelligence-academy/quiz/#app",
+        "name": "استمارة جاهزية الأتمتة",
+        "url": "https://ahmedissamramadan.github.io/artelligence-academy/quiz/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ar",
+        "isAccessibleForFree": true,
+        "browserRequirements": "Requires JavaScript",
+        "author": {"@id": "https://ahmedissamramadan.github.io/#person"},
+        "publisher": {"@id": "https://ahmedissamramadan.github.io/artelligence-academy/#organization"}
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ahmedissamramadan.github.io/artelligence-academy/quiz/#faq",
+        "mainEntity": [
+          {"@type": "Question", "name": "الاستمارة بتاخد وقت قد إيه؟",
+           "acceptedAnswer": {"@type": "Answer", "text": "دقيقتين تقريبًا: ١٠ أسئلة، كل سؤال ٤ اختيارات، ومفيش أسئلة مفتوحة."}},
+          {"@type": "Question", "name": "النتيجة بتتحسب إزاي؟",
+           "acceptedAnswer": {"@type": "Answer", "text": "كل سؤال بياخد من ٠ لـ٣ حسب الاختيار، والمجموع من ٣٠. المجموع بيتحول لأربع مستويات، وكل مستوى معاه الخطوة اللي بعدها."}},
+          {"@type": "Question", "name": "محتاج أسجل أو أدفع؟",
+           "acceptedAnswer": {"@type": "Answer", "text": "لأ. مفيش تسجيل ومفيش إيميل ومفيش دفع، والنتيجة بتظهر على طول في نفس الصفحة."}},
+          {"@type": "Question", "name": "النتيجة بتتبعت لحد؟",
+           "acceptedAnswer": {"@type": "Answer", "text": "لأ. الإجابات والنتيجة في المتصفح بتاعك بس، ومفيش حاجة بتتبعت لأي جهة. لو عايز تشاركها، انت اللي بتبعت الرسالة بنفسك."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="https://ahmedissamramadan.github.io/artelligence-portal/" class="brand-lockup">
+        <img src="../assets/brand/artelligence-mark-white.svg" alt="Artelligence" />
+        <span class="brand-wordmark">ARTELLIGENCE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">الأكاديمية</a>
+        <a href="../series.html">السلسلة التعليمية</a>
+        <a href="../literacy/index.html">تطبيق محو الأمية</a>
+        <a href="../lexicon.html">هرم اللغة (Lexicon)</a>
+        <a href="../pyramid.html">هرم الذكاء</a>
+        <a href="../abti.html">منهجية ABTI</a>
+        <a href="../campaigns.html">الحملات</a>
+        <a href="index.html" class="active">تقييم الجاهزية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="pill">READINESS QUIZ · 10 QUESTIONS</span>
+        <h1>استمارة جاهزية الأتمتة</h1>
+        <p class="hero-sub">١٠ أسئلة، ٤ اختيارات، ودقيقتين. تعرف منها فين شركتك فعلاً، وإيه اللي ناقصك بالظبط، والخطوة اللي بعدها.</p>
+      </div>
+    </section>
+
+    <section class="answer-block" aria-labelledby="quick-answer">
+      <div class="container">
+        <div class="answer-card">
+          <span class="label-mono">إجابة سريعة</span>
+          <h2 id="quick-answer">إيه استمارة جاهزية الأتمتة؟</h2>
+          <p>استمارة من ١٠ أسئلة بتقيس جاهزية شركتك للأتمتة في التحصيل والعمليات والبيانات والتقارير والاعتماد على الأفراد. كل سؤال من ٠ لـ٣ والمجموع ٣٠، والنتيجة بتحدد مستواك من أربع مستويات وتقولك اللي ناقصك والخطوة اللي بعدها، من غير تسجيل ومن غير إيميل.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container quiz-shell">
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-top">
+            <span class="q-area" id="qArea">التحصيل</span>
+            <span class="quiz-count" id="qCount">سؤال ١ من ١٠</span>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+          <h2 class="q-text" id="qText">…</h2>
+          <div class="options" id="options" role="group" aria-label="الاختيارات"></div>
+          <div class="quiz-nav">
+            <button class="link-btn" id="backBtn" type="button">السؤال اللي فات</button>
+            <button class="btn-primary" id="showResult" type="button" disabled>شوف نتيجتك</button>
+          </div>
+        </div>
+
+        <div class="quiz-card result" id="resultCard">
+          <span class="label-mono">النتيجة</span>
+          <div class="score-big"><span id="score">0</span><small> / ٣٠</small></div>
+          <div class="level-name" id="levelName"></div>
+          <p id="levelAdvice" style="color:#A1A1AA;font-size:15px"></p>
+          <h3 style="font-size:16px;margin-top:22px">اللي ناقصك بالظبط</h3>
+          <ul class="gaps" id="gaps"></ul>
+          <div class="next-step" id="nextStep"></div>
+          <div class="result-actions">
+            <a class="btn-primary" id="waBtn" href="https://wa.me/201008547934" target="_blank" rel="noopener">ابعت النتيجة على واتساب</a>
+            <button class="btn-outline" id="restartBtn" type="button">ابدأ من الأول</button>
+          </div>
+          <p class="note-line">الإجابات والنتيجة في المتصفح بتاعك بس. مفيش حاجة بتتبعت لحد غير لما انت تبعت الرسالة بنفسك.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="label-mono">FAQ</span>
+          <h2 id="faq-title">أسئلة بتتكرر</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>الاستمارة بتاخد وقت قد إيه؟</summary><p>دقيقتين تقريبًا: ١٠ أسئلة، كل سؤال ٤ اختيارات، ومفيش أسئلة مفتوحة.</p></details>
+          <details class="faq-item"><summary>النتيجة بتتحسب إزاي؟</summary><p>كل سؤال بياخد من ٠ لـ٣ حسب الاختيار، والمجموع من ٣٠. المجموع بيتحول لأربع مستويات، وكل مستوى معاه الخطوة اللي بعدها.</p></details>
+          <details class="faq-item"><summary>محتاج أسجل أو أدفع؟</summary><p>لأ. مفيش تسجيل ومفيش إيميل ومفيش دفع، والنتيجة بتظهر على طول في نفس الصفحة.</p></details>
+          <details class="faq-item"><summary>النتيجة بتتبعت لحد؟</summary><p>لأ. الإجابات والنتيجة في المتصفح بتاعك بس، ومفيش حاجة بتتبعت لأي جهة. لو عايز تشاركها، انت اللي بتبعت الرسالة بنفسك.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="related" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="label-mono">اقرا كمان</span>
+          <h2 id="related-title">باقي المسارات</h2>
+        </div>
+        <div class="related-grid">
+          <a class="related-card" href="../index.html"><strong>الأكاديمية</strong><span>الخريطة الكاملة للمسارات الخمسة.</span></a>
+          <a class="related-card" href="../series.html"><strong>السلسلة التعليمية · ٤ حلقات</strong><span>٤ حلقات بالمصري + دليل ٥٢ صفحة.</span></a>
+          <a class="related-card" href="../literacy/index.html"><strong>تطبيق محو الأمية</strong><span>٦ عوالم و٢٤ وحدة من الصفر.</span></a>
+          <a class="related-card" href="../lexicon.html"><strong>هرم اللغة · ٢٥٠ مصطلحاً</strong><span>٢٥٠ مصطلحاً في ٥ مستويات و١٥ فصلاً.</span></a>
+          <a class="related-card" href="../pyramid.html"><strong>هرم النضج · ٥ مستويات</strong><span>فين شركتك دلوقتي وإيه الخطوة الجاية.</span></a>
+          <a class="related-card" href="../abti.html"><strong>منهجية ABTI · ٦ مراحل</strong><span>٦ مراحل و١٠ مجالات للتحوّل.</span></a>
+          <a class="related-card" href="../campaigns.html"><strong>محرك الحملات</strong><span>مصفوفة TOFU/MOFU/BOFU وسلسلة ٣٠ حلقة.</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div>© 2026 Artelligence · Ahmed Issam Ramadan · VentureCycle Studio</div>
+      <div class="footer-links">
+        <a href="https://github.com/ahmedissamramadan" target="_blank">GitHub</a>
+        <a href="mailto:ahmedissam.work@gmail.com">ahmedissam.work@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/artelligence-ecosystem.js"></script>
+  <script>
+  (function () {
+    var DATA = {
+      max: 30,
+      questions: [
+        {area:"التحصيل", q:"لما فاتورة تتأخر، إيه اللي بيحصل عندك؟", options:[
+          {text:"مفيش حد بيتابع فعليًا", score:0, gap:"مفيش متابعة للفواتير المتأخرة"},
+          {text:"بنفتكر ونبعت واتساب يدوي لما نفتكر", score:1, gap:"المتابعة بالتذكير اليدوي"},
+          {text:"فيه شخص مسؤول وجدول متابعة يدوي", score:2},
+          {text:"تذكيرات أوتوماتيك ورابط دفع وتقرير بالمتأخر", score:3}]},
+        {area:"العمليات", q:"الشغل بيتسلّم، وبعدها إيه اللي بيحصل علشان تتحاسب عليه؟", options:[
+          {text:"بنفتكر بعد أسابيع", score:0, gap:"التسليم مش بيتسجل، فبيتنسى"},
+          {text:"بنكتبه في دفتر أو ملف شخصي", score:1, gap:"التسجيل في ملف شخصي مش مشترك"},
+          {text:"بنسجله في شيت مشترك وبنراجعه أسبوعيًا", score:2},
+          {text:"كل تسليم بيفتح فاتورة تلقائيًا", score:3}]},
+        {area:"الشيت", q:"الشيت أو النظام اللي بتتابع بيه الشغل والفلوس:", options:[
+          {text:"مفيش، كله في الدماغ أو الواتساب", score:0, gap:"مفيش نظام واحد لتتبع الشغل والفلوس"},
+          {text:"شيت كل واحد عنده نسخته", score:1, gap:"كل واحد عنده نسخة من الشيت"},
+          {text:"شيت واحد بيتحدث يدوي", score:2},
+          {text:"نظام واحد بيتحدث لوحده من مصادر الشغل", score:3}]},
+        {area:"المبيعات", q:"من عرض السعر لحد الاستلام، المتابعة مع العميل:", options:[
+          {text:"بتحصل لو العميل رجع", score:0, gap:"المتابعة مستنية العميل يرجع"},
+          {text:"بنفتكر نكلمه يدوي", score:1, gap:"المتابعة بالذاكرة"},
+          {text:"عندنا ميعاد متابعة ثابت", score:2},
+          {text:"رسائل متابعة أوتوماتيك بتتوقف لما يرد", score:3}]},
+        {area:"الوقت", q:"كام ساعة في الأسبوع فريقك بيضيعها في شغل إداري متكرر؟", options:[
+          {text:"أكتر من 15 ساعة", score:0, gap:"أكتر من ١٥ ساعة أسبوعيًا بتضيع في شغل إداري"},
+          {text:"من 8 لـ 15 ساعة", score:1, gap:"من ٨ لـ١٥ ساعة أسبوعيًا بتضيع في شغل إداري"},
+          {text:"من 3 لـ 8 ساعات", score:2},
+          {text:"أقل من 3 ساعات", score:3}]},
+        {area:"البيانات", q:"تقدر تقول في دقيقة: كام فلوس برا عند العملاء النهاردة؟", options:[
+          {text:"لأ", score:0, gap:"مش قادر تعرف كام فلوس برا في دقيقة"},
+          {text:"تقريبًا بعد ما أسأل حد", score:1, gap:"الرقم بياخد سؤال حد الأول"},
+          {text:"أيوه من الشيت", score:2},
+          {text:"أيوه من لوحة بتتحدث يوميًا", score:3}]},
+        {area:"القنوات", q:"العملاء بيتواصلوا معاك من واتساب وإيميل وتليفون ومنصات. الرسايل:", options:[
+          {text:"بتتبعثر وبتضيع", score:0, gap:"رسايل العملاء بتتبعثر"},
+          {text:"في موبايل واحد بيقراها صاحب الشغل", score:1, gap:"كل الرسايل على موبايل واحد"},
+          {text:"موزعة على أكتر من واحد من غير نظام", score:2},
+          {text:"في صندوق واحد منظم ومتتبع", score:3}]},
+        {area:"التقارير", q:"التقارير الشهرية عندك:", options:[
+          {text:"مفيش تقارير", score:0, gap:"مفيش تقارير شهرية"},
+          {text:"بنعملها لما حد يطلب", score:1, gap:"التقارير بتتعمل لما حد يطلبها بس"},
+          {text:"بنعملها يدوي كل شهر", score:2},
+          {text:"بتتولد أوتوماتيك وبتوصل لأصحاب القرار", score:3}]},
+        {area:"الاعتماد على الأفراد", q:"لو الشخص المسؤول عن المتابعة غاب أسبوع:", options:[
+          {text:"الشغل يقف", score:0, gap:"غياب شخص واحد بيوقف الشغل"},
+          {text:"حد يغطي بس بتتأخر أمور", score:1, gap:"فيه تغطية بس الشغل بيتأخر"},
+          {text:"فيه خطوات مكتوبة بتتبع", score:2},
+          {text:"السيستم يكمل وحده", score:3}]},
+        {area:"الاستعداد للتغيير", q:"لو جربنا أتمتة خطوة واحدة صغيرة الشهر ده:", options:[
+          {text:"مش جاهزين دلوقتي", score:0, gap:"مش جاهزين نبدأ دلوقتي"},
+          {text:"مهتمين بس مفيش مسؤول", score:1, gap:"مهتمين بس مفيش مسؤول محدد"},
+          {text:"فيه مسؤول وبيانات أساسية", score:2},
+          {text:"جاهزين: فيه مسؤول وبيانات وميزانية صغيرة", score:3}]}
+      ],
+      levels: [
+        {min:0, max:9, name:"البداية: الشغل بيعتمد على الذاكرة",
+         advice:"أول خطوة: شيت واحد منظم + تذكير تحصيل بسيط. التشخيص هنا بيوفر عليك وقت.",
+         next:"ابدأ بشيت واحد بيسجل التسليم والفاتورة، وتذكير تحصيل واحد بيتبعت لوحده."},
+        {min:10, max:18, name:"نص نص: يدوي بس منظم",
+         advice:"فيه 2-3 خطوات متكررة تتأتمت بسرعة (تذكير الفواتير، المتابعة، التقرير الشهري).",
+         next:"اختار خطوة واحدة متكررة وابدأ بيها: تذكير الفواتير أو التقرير الشهري."},
+        {min:19, max:25, name:"قريب: جاهز للأتمتة",
+         advice:"عندك أساس. المطلوب ربط الخطوات ببعض بدل الشغل اليدوي.",
+         next:"اربط الخطوات اللي بتشتغل لوحدها: تسليم يفتح فاتورة، وفاتورة تفتح تذكير."},
+        {min:26, max:30, name:"متقدم: بتحتاج تحسين مش بداية",
+         advice:"بتشتغل بنظام. ممكن نراجع الأداء ونزود التقارير والتكامل.",
+         next:"راجع الأرقام شهريًا، وزوّد التقارير والتكامل بين الأدوات."}
+      ]
+    };
+
+    var WA_NUMBER = "201008547934";
+    var answers = new Array(DATA.questions.length).fill(null);
+    var idx = 0;
+    var quizCard = document.getElementById("quizCard");
+    var resultCard = document.getElementById("resultCard");
+
+    function answeredCount() {
+      return answers.filter(function (a) { return a !== null; }).length;
+    }
+
+    function render() {
+      var q = DATA.questions[idx];
+      document.getElementById("qArea").textContent = q.area;
+      document.getElementById("qCount").textContent = "سؤال " + (idx + 1) + " من " + DATA.questions.length;
+      document.getElementById("qText").textContent = q.q;
+      var box = document.getElementById("options");
+      box.innerHTML = "";
+      q.options.forEach(function (opt, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "option";
+        b.textContent = opt.text;
+        b.setAttribute("aria-pressed", answers[idx] === i ? "true" : "false");
+        b.addEventListener("click", function () {
+          answers[idx] = i;
+          if (idx < DATA.questions.length - 1) { idx++; render(); }
+          else { render(); }
+        });
+        box.appendChild(b);
+      });
+      document.getElementById("bar").style.width = (answeredCount() / DATA.questions.length * 100) + "%";
+      document.getElementById("backBtn").style.visibility = idx === 0 ? "hidden" : "visible";
+      var all = answeredCount() === DATA.questions.length;
+      document.getElementById("showResult").disabled = !all;
+      document.getElementById("showResult").textContent = all ? "شوف نتيجتك" : "جاوب الـ" + DATA.questions.length + " أسئلة";
+    }
+
+    document.getElementById("backBtn").addEventListener("click", function () {
+      if (idx > 0) { idx--; render(); }
+    });
+
+    function levelFor(score) {
+      for (var i = 0; i < DATA.levels.length; i++) {
+        if (score >= DATA.levels[i].min && score <= DATA.levels[i].max) return DATA.levels[i];
+      }
+      return DATA.levels[DATA.levels.length - 1];
+    }
+
+    function showResult() {
+      var score = 0;
+      var gaps = [];
+      DATA.questions.forEach(function (q, i) {
+        var a = answers[i];
+        if (a === null) return;
+        var opt = q.options[a];
+        score += opt.score;
+        if (opt.gap) gaps.push({ area: q.area, text: opt.gap, score: opt.score });
+      });
+      var level = levelFor(score);
+      document.getElementById("score").textContent = score;
+      document.getElementById("levelName").textContent = level.name;
+      document.getElementById("levelAdvice").textContent = level.advice;
+      document.getElementById("nextStep").textContent = "الخطوة اللي بعدها: " + level.next;
+      var ul = document.getElementById("gaps");
+      ul.innerHTML = "";
+      gaps.sort(function (x, y) { return x.score - y.score; });
+      if (!gaps.length) {
+        ul.innerHTML = "<li>مفيش فجوات واضحة في الإجابات دي. راجع الأرقام شهريًا وخلّي التقارير ماشية لوحدها.</li>";
+      } else {
+        gaps.slice(0, 5).forEach(function (g) {
+          var li = document.createElement("li");
+          var b = document.createElement("b");
+          b.textContent = g.area + ": ";
+          li.appendChild(b);
+          li.appendChild(document.createTextNode(g.text));
+          ul.appendChild(li);
+        });
+      }
+      var msg = "أنا عملت استمارة جاهزية الأتمتة وطلعت " + score + "/30 — " + level.name + ". عايز أعرف الخطوة اللي بعدها.";
+      document.getElementById("waBtn").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+      quizCard.classList.add("is-hidden");
+      resultCard.classList.add("is-active");
+      resultCard.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+
+    document.getElementById("showResult").addEventListener("click", showResult);
+    document.getElementById("restartBtn").addEventListener("click", function () {
+      answers = new Array(DATA.questions.length).fill(null);
+      idx = 0;
+      resultCard.classList.remove("is-active");
+      quizCard.classList.remove("is-hidden");
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

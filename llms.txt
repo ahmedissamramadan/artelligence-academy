@@ -11,6 +11,7 @@
 - [الأكاديمية](https://ahmedissamramadan.github.io/artelligence-academy/): الخريطة الكاملة للمسارات الخمسة ومنهجية النضج والتحول.
 - [السلسلة التعليمية](https://ahmedissamramadan.github.io/artelligence-academy/series.html): أربع حلقات قصيرة بالمصري عن التحصيل والمواعيد والمعرفة وربط الأدوات، مع دليل ٥٢ صفحة للتحميل المباشر.
 - [تطبيق محو الأمية](https://ahmedissamramadan.github.io/artelligence-academy/literacy/): تطبيق تفاعلي بـ٦ عوالم و٢٤ وحدة، شات بيرد بالمصادر، ومختبر أوامر.
+- [استمارة جاهزية الأتمتة](https://ahmedissamramadan.github.io/artelligence-academy/quiz/): ١٠ أسئلة بدرجات من ٠ لـ٣، مجموع ٣٠، وأربع مستويات، والنتيجة بتقول اللي ناقصك والخطوة اللي بعدها.
 - [هرم اللغة (Lexicon)](https://ahmedissamramadan.github.io/artelligence-academy/lexicon.html): ٢٥٠ مصطلحاً في ٥ مستويات و١٥ فصلاً، مع اختبار تشخيصي ٦٠ ثانية.
 - [هرم النضج](https://ahmedissamramadan.github.io/artelligence-academy/pyramid.html): خمسة مستويات من الاستهلاك العشوائي للأدوات لحد تفويض الوكلاء تحت حوكمة بشرية.
 - [منهجية ABTI](https://ahmedissamramadan.github.io/artelligence-academy/abti.html): ست مراحل تنفيذية ومقياس نضج بعشرة مجالات للشركات الصغيرة والمتوسطة.
