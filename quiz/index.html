@@ -57,7 +57,7 @@
     .result { display: none; }
     .result.is-active { display: block; }
     .quiz-card.is-hidden { display: none; }
-    .score-big { font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; font-size: 44px; font-weight: 700; line-height: 1.1; }
+    .score-big { direction: rtl; font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; font-size: 44px; font-weight: 700; line-height: 1.1; }
     .score-big small { font-size: 16px; color: #A1A1AA; font-weight: 400; }
     .level-name { font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; font-size: 20px; font-weight: 700; margin: 10px 0 6px; }
     .gaps { list-style: none; margin: 18px 0 0; display: flex; flex-direction: column; gap: 8px; }
@@ -223,7 +223,7 @@
 
         <div class="quiz-card result" id="resultCard">
           <span class="label-mono">النتيجة</span>
-          <div class="score-big"><span id="score">0</span><small> / ٣٠</small></div>
+          <div class="score-big"><span id="score">٠</span> <small>من ٣٠</small></div>
           <div class="level-name" id="levelName"></div>
           <p id="levelAdvice" style="color:#A1A1AA;font-size:15px"></p>
           <h3 style="font-size:16px;margin-top:22px">اللي ناقصك بالظبط</h3>
